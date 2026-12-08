@@ -115,15 +115,20 @@ input[type=range]{width:100%;accent-color:var(--chili);height:32px}
 .dish{display:grid;grid-template-columns:10px minmax(0,1fr) 40px;gap:8px;align-items:center;padding:4px 0;border-top:1px solid var(--line);border-radius:6px}
 .dish:first-child{border-top:0}
 .dot{width:10px;height:10px;border-radius:50%;background:var(--c)}
-.dn{display:block;width:100%;text-align:left;background:none;border:0;padding:4px 0 0;cursor:pointer;font-weight:500;font-size:15px;line-height:1.3}
-.dn:hover{color:var(--chili);text-decoration:underline}
+.dn{display:inline-flex;align-items:center;gap:2px;max-width:100%;text-align:left;background:none;border:0;padding:6px 0 1px;margin:0;cursor:pointer;font:inherit;font-weight:600;font-size:15px;line-height:1.3;color:var(--ink);-webkit-tap-highlight-color:transparent}
+.dn span{text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--chili) 45%,transparent);text-decoration-thickness:1.5px;text-underline-offset:4px}
+.dn .bk{flex:none;width:16px;height:16px;color:var(--chili);transition:transform .15s}
+.dn:hover,.dn:active{color:var(--chili)}
+.dn:hover .bk{transform:translateX(2px)}
+.dn:focus-visible{outline:2px solid var(--chili);outline-offset:2px;border-radius:4px}
+.dish:has(.dn:active){background:color-mix(in srgb,var(--chili) 8%,transparent)}
 .meta{display:flex;flex-wrap:wrap;gap:4px 6px;padding:2px 0 4px}
 .meta i{font-style:normal;font-size:12px;color:var(--mut);white-space:nowrap}
 .tg{padding:0 6px;border-radius:999px;line-height:18px}
 .meta .tay{color:var(--rice);background:color-mix(in srgb,var(--rice) 14%,transparent);font-weight:600}
 .meta .lu{color:var(--leaf);background:color-mix(in srgb,var(--leaf) 14%,transparent);font-weight:600}
 .meta .oi{color:var(--chili);background:color-mix(in srgb,var(--chili) 12%,transparent);font-weight:600}
-.sw{width:40px;height:40px;border:0;background:none;border-radius:10px;cursor:pointer;color:var(--mut);display:grid;place-items:center}
+.sw{width:40px;height:40px;border:1px solid var(--line);background:var(--card);border-radius:50%;cursor:pointer;color:var(--mut);display:grid;place-items:center}
 .sw:hover{background:var(--herb2);color:var(--on)}
 .rice{font-size:13px;color:var(--mut);padding:6px 0 2px 18px;border-top:1px dashed var(--line)}
 .empty{color:var(--mut)}
@@ -184,7 +189,7 @@ dialog::backdrop{background:#0b140f99}
 .dhd{background:var(--herb);color:#fff;padding:20px 70px 18px 24px;border-top:6px solid var(--c)}
 .dhd .kind{font-size:13px;color:#cfe5d6}
 .dhd h2{font-size:clamp(26px,4vw,36px);font-weight:800;margin:4px 0 8px}
-.dhd p{margin:0;color:#e5f1e8;font-size:15px}
+.dhd p{margin:0 0 4px;color:#e5f1e8;font-size:15px}
 .dgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:26px;padding:18px 24px 0}
 .dgrid h3{font-size:18px;margin-bottom:8px}
 .ings{list-style:none;margin:0;padding:0}
@@ -196,10 +201,38 @@ dialog::backdrop{background:#0b140f99}
 .steps li{counter-increment:s;position:relative;padding:0 0 12px 42px}
 .steps li::before{content:counter(s);position:absolute;left:0;top:-2px;width:30px;height:30px;border-radius:50%;background:var(--herb2);color:var(--on);display:grid;place-items:center;font-weight:800}
 .tip{background:var(--herb2);border-radius:12px;padding:10px 12px;font-size:15px}
-.alt{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600;margin-top:12px}
 .foot{max-width:1320px;margin:0 auto;padding:0 max(4vw,16px) 32px;color:var(--mut);font-size:13px}
 #toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:600;font-size:15px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:60;width:max-content;max-width:calc(100vw - 32px);text-align:center;box-shadow:0 8px 24px #0003}
 #toast.show{opacity:1;transform:translate(-50%,0)}
+.seg small{font-size:12px;opacity:.8;margin-left:2px}
+.dtheme{font-size:13px;font-weight:600;color:var(--chili);background:color-mix(in srgb,var(--chili) 10%,transparent);padding:1px 8px;border-radius:999px}
+.meta .pr{color:var(--ink);background:var(--line);font-weight:600}
+.meta .fv{color:var(--pink);display:inline-grid;place-items:center;padding:0 2px}
+.meta .fv svg,.favc svg{width:14px;height:14px;fill:currentColor}
+.wkbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:-4px 0 12px}
+.wkbar .note{margin:0}
+.banner{background:color-mix(in srgb,var(--turm) 16%,transparent);border-left:4px solid var(--turm);padding:10px 12px;border-radius:8px;margin:0 0 12px;font-size:15px}
+.saved{margin-top:24px;border-top:2px solid var(--ink);padding-top:14px}
+.saved h3{font-size:20px;font-weight:800}
+.saved ul{list-style:none;margin:10px 0 0;padding:0}
+.saved li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.saved li b{display:block}
+.saved .meta i{font-size:12px}
+.sbtn{display:flex;gap:6px}
+.card{position:relative;padding:0}
+.cb{display:flex;flex-direction:column;gap:2px;width:100%;text-align:left;background:none;border:0;padding:12px 48px 12px 12px;cursor:pointer;font:inherit;color:inherit}
+.cb .cp{color:var(--ink);font-weight:500}
+.favb{position:absolute;top:6px;right:6px;width:40px;height:40px;border:0;border-radius:50%;background:var(--card);color:var(--mut);cursor:pointer;display:grid;place-items:center;box-shadow:0 1px 3px #0002}
+.favb[aria-pressed=true]{color:var(--pink)}
+.favb[aria-pressed=true] svg,.favd[aria-pressed=true] svg{fill:currentColor}
+.favb svg,.favd svg{fill:none}
+.favb:hover{color:var(--pink)}
+.favd{margin-top:10px;display:inline-flex;align-items:center;gap:4px;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid #ffffff88;background:transparent;color:#fff;font-weight:600;cursor:pointer}
+.favd[aria-pressed=true]{background:#fff;color:var(--pink);border-color:#fff}
+.favc{display:inline-flex;align-items:center;gap:4px}
+.favc[aria-pressed=true]{background:var(--pink);border-color:var(--pink)}
+#toast.act{pointer-events:auto;display:flex;align-items:center;gap:12px}
+#tact{border:0;background:none;color:var(--turm);font-weight:800;cursor:pointer;min-height:36px;padding:0 4px;font-size:15px}
 .actbar{display:none}
 @media(min-width:900px){.panel summary{pointer-events:none;padding-bottom:8px}.panel summary .ss,.panel summary::after{display:none}}
 @media(max-width:899px){
@@ -256,6 +289,11 @@ table{font-size:13px}th,td{padding:6px 4px}.barc{display:none}
       <summary><span class="st">Cài đặt bữa ăn</span><span class="ss" id="setsum"></span></summary>
       <div class="fields">
         <div class="fld">
+          <b>Lập thực đơn cho</b>
+          <div class="seg two" id="weekSel"><button data-week="this">Tuần này <small id="wk-this"></small></button><button data-week="next">Tuần sau <small id="wk-next"></small></button></div>
+        </div>
+
+        <div class="fld">
           <b>Số người ăn</b>
           <div class="row"><span>Người lớn</span><span class="stp"><button data-step="adults:-1" aria-label="Bớt người lớn">−</button><output id="adults">2</output><button data-step="adults:1" aria-label="Thêm người lớn">+</button></span></div>
           <div class="row"><span>Trẻ em<small>dưới 10 tuổi, ăn ~60%</small></span><span class="stp"><button data-step="kids:-1" aria-label="Bớt trẻ em">−</button><output id="kids">2</output><button data-step="kids:1" aria-label="Thêm trẻ em">+</button></span></div>
@@ -294,9 +332,20 @@ table{font-size:13px}th,td{padding:6px 4px}.barc{display:none}
         </div>
 
         <div class="fld">
+          <b>Chủ đề món chính</b>
+          <select id="theme" aria-label="Chủ đề món chính"></select>
+          <p class="note" id="themeNote"></p>
+          <div class="exs" id="prefbox" style="margin-top:8px">
+            <label><input type="checkbox" value="heo">Lợn</label><label><input type="checkbox" value="ga">Gà</label><label><input type="checkbox" value="bo">Bò</label>
+            <label><input type="checkbox" value="ca">Cá</label><label><input type="checkbox" value="hs">Hải sản</label><label><input type="checkbox" value="trung">Trứng</label><label><input type="checkbox" value="dau">Đậu phụ</label>
+          </div>
+        </div>
+
+        <div class="fld">
           <b>Canh, rau và tráng miệng</b>
           <label class="swl"><input type="checkbox" role="switch" id="gop"><span><b>Gộp canh và rau thành 1 món</b><small>Chỉ nấu canh rau (rau ngót, bí, cải…), không cần thêm đĩa rau riêng</small></span></label>
           <label class="swl"><input type="checkbox" role="switch" id="dessert"><span><b>Tráng miệng bữa trưa, tối</b><small>Ưu tiên trái cây, sữa chua</small></span></label>
+          <label class="swl"><input type="checkbox" role="switch" id="vegSide"><span><b>Canh, rau không thịt khi đã đủ món thịt</b><small>Bữa đã có 2 món thịt, cá thì canh và rau là rau luộc, canh rau thuần</small></span></label>
         </div>
 
         <div class="fld">
@@ -304,6 +353,7 @@ table{font-size:13px}th,td{padding:6px 4px}.barc{display:none}
           <label class="swl"><input type="checkbox" role="switch" id="noRepeat"><span><b>Không lặp ở 2 bữa liền nhau</b><small>Không ăn cùng loại thịt, cùng kiểu món (kho, chiên, phở…) ở bữa ngay trước hoặc sau</small></span></label>
           <label class="swl"><input type="checkbox" role="switch" id="balanceFat"><span><b>Cân đối dầu mỡ mỗi bữa</b><small>Tối đa 1 món chiên hoặc nhiều mỡ, ghép với món luộc, hấp</small></span></label>
           <label class="swl"><input type="checkbox" role="switch" id="luoc"><span><b>Ưu tiên món luộc, hấp</b><small>Nhiều thịt luộc, cá hấp, rau luộc hơn</small></span></label>
+          <label class="swl"><input type="checkbox" role="switch" id="avoidPrev"><span><b>Tránh trùng với tuần đã lưu</b><small>Món của tuần đã lưu gần nhất sẽ ít xuất hiện lại</small></span></label>
         </div>
 
         <div class="fld">
@@ -326,7 +376,7 @@ table{font-size:13px}th,td{padding:6px 4px}.barc{display:none}
           <b>Không ăn</b>
           <div class="exs">
             <label><input type="checkbox" id="ex-bo">Thịt bò</label>
-            <label><input type="checkbox" id="ex-heo">Thịt heo</label>
+            <label><input type="checkbox" id="ex-heo">Thịt lợn</label>
             <label><input type="checkbox" id="ex-ca">Cá</label>
             <label><input type="checkbox" id="ex-hs">Hải sản</label>
             <label><input type="checkbox" id="ex-cay">Món cay</label>
@@ -352,9 +402,16 @@ table{font-size:13px}th,td{padding:6px 4px}.barc{display:none}
     </nav>
 
     <div id="v-thuc-don">
-            <div class="wk" id="wk"></div>
-      <div class="legend"><span class="t-man">Món mặn</span><span class="t-canh">Canh / súp</span><span class="t-rau">Rau</span><span class="t-mot">Món một / ăn sáng</span><span class="t-trang">Tráng miệng</span><span class="hint">Bấm tên món để xem công thức, bấm nút vòng bên phải để đổi món.</span></div>
+            <p class="banner" id="oldNote" hidden>Đây là thực đơn của tuần đã qua (đã tự lưu). Bấm "Tạo thực đơn" để lập cho tuần này; app sẽ tránh trùng món với tuần trước.</p>
+      <div class="wk" id="wk"></div>
+      <div class="wkbar" id="wkbar"></div>
+      <div class="legend"><span class="t-man">Món mặn</span><span class="t-canh">Canh / súp</span><span class="t-rau">Rau</span><span class="t-mot">Món một / ăn sáng</span><span class="t-trang">Tráng miệng</span><span class="hint">Bấm tên món (có dấu ›) để xem cách nấu, bấm nút tròn bên phải để đổi món.</span></div>
       <div id="days"></div>
+      <section class="saved">
+        <h3>Thực đơn đã lưu</h3>
+        <p class="note">Tuần đã lưu gần nhất được dùng để tránh trùng món khi lập tuần mới. Thực đơn tuần cũ cũng được tự lưu khi sang tuần.</p>
+        <ul id="savedList"></ul>
+      </section>
     </div>
 
     <div id="v-di-cho" hidden>
@@ -389,7 +446,8 @@ table{font-size:13px}th,td{padding:6px 4px}.barc{display:none}
 
     <div id="v-mon-an" hidden>
       <div class="libhd"><input id="libq" type="search" placeholder="Tìm món hoặc nguyên liệu: gà, bí đỏ, phở…" aria-label="Tìm món"><span class="note" id="lcount"></span></div>
-      <div class="chips rowx" id="ltypes"></div>
+      <div class="chips rowx" id="lprot"></div>
+      <div class="chips rowx" id="ltypes" style="margin-top:8px"></div>
       <div class="chips rowx" id="lcui" style="margin:8px 0 12px"></div>
       <div class="grid" id="lgrid"></div>
     </div>
@@ -401,7 +459,7 @@ table{font-size:13px}th,td{padding:6px 4px}.barc{display:none}
   <button class="ghost" id="openset">Cài đặt</button>
   <button class="btn genbtn"><span class="spin" aria-hidden="true"></span><span class="lbl">Tạo thực đơn mới</span></button>
 </div>
-<div id="toast" role="status" aria-live="polite"></div>
+<div id="toast" role="status" aria-live="polite"><span id="tmsg"></span><button id="tact" hidden></button></div>
 
 <dialog id="dlg" aria-labelledby="dtitle">
   <div id="dbody"></div>

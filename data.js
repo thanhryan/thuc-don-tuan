@@ -8,9 +8,9 @@ const INGS = {
   // Thịt, trứng, đậu phụ
   bachi: ['Thịt ba chỉ', 'thit', 260, 16.5, 0, 21.5, 'g'],
   thitnac: ['Thịt nạc vai / thăn heo', 'thit', 139, 19, 0, 7, 'g'],
-  thitbam: ['Thịt heo xay', 'thit', 200, 17, 0, 14, 'g'],
-  suon: ['Sườn non heo (cả xương)', 'thit', 161, 12.5, 0, 12.3, 'g'],
-  xuongheo: ['Xương ống heo (ninh nước dùng)', 'thit', 40, 4, 0, 2.5, 'g'],
+  thitbam: ['Thịt lợn xay', 'thit', 200, 17, 0, 14, 'g'],
+  suon: ['Sườn non lợn (cả xương)', 'thit', 161, 12.5, 0, 12.3, 'g'],
+  xuongheo: ['Xương ống lợn (ninh nước dùng)', 'thit', 40, 4, 0, 2.5, 'g'],
   bo: ['Thịt bò thăn / bắp hoa', 'thit', 118, 21, 0, 3.8, 'g'],
   bobap: ['Bắp bò / nạm bò', 'thit', 160, 21, 0, 8, 'g'],
   bobam: ['Thịt bò xay', 'thit', 200, 19, 0, 13, 'g'],
@@ -151,7 +151,7 @@ const TYPES = {
 };
 
 const PROTS = {
-  heo: 'Thịt heo', bo: 'Thịt bò', ga: 'Gà', ca: 'Cá', hs: 'Hải sản',
+  heo: 'Thịt lợn', bo: 'Thịt bò', ga: 'Thịt gà', ca: 'Cá', hs: 'Hải sản',
   trung: 'Trứng', dau: 'Đậu phụ', chay: 'Rau củ'
 };
 
@@ -301,9 +301,9 @@ D('ga-chien-xu', 'Gà chiên xù', 'man', 't', 'ga', 'ld', 30,
   'ucga 140, trung 0.4, botchienxu 25, botmi 8, dau 12, tuongca 10, tieu 0.3',
   'Ức gà lạng mỏng, dần nhẹ cho đều, ướp muối tiêu.|Lăn gà lần lượt qua bột mì, trứng đánh tan, bột chiên xù.|Chiên ngập dầu 170°C khoảng 4 phút mỗi mặt đến khi vàng giòn.|Vớt ra giấy thấm dầu, cắt miếng.|Chấm tương cà hoặc mayonnaise, ăn kèm bắp cải thái sợi.',
   '');
-D('heo-ap-chao-tieu', 'Thăn heo áp chảo sốt tiêu đen', 'man', 't', 'heo', 'ld', 25,
+D('heo-ap-chao-tieu', 'Thăn lợn áp chảo sốt tiêu đen', 'man', 't', 'heo', 'ld', 25,
   'thitnac 150, tieu 2, dauhao 6, butter 5, toi 3, hanhtay 30, dau 5',
-  'Thăn heo cắt lát dày 1,5 cm, dần nhẹ, ướp muối và chút dầu.|Áp chảo nóng 3 phút mỗi mặt đến khi vàng và chín, gắp ra.|Cùng chảo, cho bơ, tỏi, hành tây xào thơm.|Thêm tiêu đen xay thô, dầu hào và 3 thìa nước, đun sánh.|Rưới sốt lên thịt, ăn kèm khoai hoặc rau củ.',
+  'Thăn lợn cắt lát dày 1,5 cm, dần nhẹ, ướp muối và chút dầu.|Áp chảo nóng 3 phút mỗi mặt đến khi vàng và chín, gắp ra.|Cùng chảo, cho bơ, tỏi, hành tây xào thơm.|Thêm tiêu đen xay thô, dầu hào và 3 thìa nước, đun sánh.|Rưới sốt lên thịt, ăn kèm khoai hoặc rau củ.',
   '');
 D('khoai-xao-xuc-xich', 'Khoai tây xào xúc xích', 'man', 't', 'heo', 'ld', 20,
   'xucxich 80, khoaitay 150, hanhtay 30, tuongca 8, dau 10, tieu 0.3',
@@ -489,7 +489,7 @@ D('pho-bo', 'Phở bò', 'mot', 'v', 'bo', 'bld', 180,
   'Ninh nước dùng từ tối hôm trước, sáng chỉ cần trụng bánh và thịt.', 'cay');
 D('bun-bo-hue', 'Bún bò Huế', 'mot', 'v', 'bo heo', 'ld', 150,
   'bun 200, bobap 60, xuongheo 100, giolua 30, sa 20, mamruoc 5, ot 3, rauthom 10, hanhtay 15, nuocmam 8, duong 3, dau 5',
-  'Xương heo và bắp bò chần sạch, ninh cùng sả đập dập 1,5 tiếng.|Vớt bắp bò khi mềm, thái lát.|Mắm ruốc hòa nước, lọc lấy nước trong cho vào nồi.|Phi sả băm và ớt với dầu làm sa tế, cho một phần vào nồi; nêm nước mắm, đường.|Trụng bún, xếp bò, chả, chan nước dùng, ăn kèm rau sống.',
+  'Xương lợn và bắp bò chần sạch, ninh cùng sả đập dập 1,5 tiếng.|Vớt bắp bò khi mềm, thái lát.|Mắm ruốc hòa nước, lọc lấy nước trong cho vào nồi.|Phi sả băm và ớt với dầu làm sa tế, cho một phần vào nồi; nêm nước mắm, đường.|Trụng bún, xếp bò, chả, chan nước dùng, ăn kèm rau sống.',
   '', 'cay');
 D('bun-rieu', 'Bún riêu cua', 'mot', 'v', 'hs dau', 'bld', 60,
   'bun 200, cua 80, trung 0.5, cachua 80, dauphu 50, mamtom 3, hanhla 5, rauthom 10, nuocmam 6, dau 5',
@@ -525,7 +525,7 @@ D('com-tam-suon', 'Cơm tấm sườn nướng', 'mot', 'v', 'heo', 'bld', 45,
   '');
 D('hu-tieu', 'Hủ tiếu Nam Vang', 'mot', 'v', 'heo hs', 'bld', 90,
   'hutieu 90, tom 40, thitnac 50, xuongheo 100, gia 30, hanhla 5, rauthom 5, toi 3, duong 3, nuocmam 6',
-  'Ninh xương heo 1,5 tiếng, nêm nước mắm, đường (có thể thêm củ cải).|Luộc thịt nạc, thái mỏng; luộc tôm, bóc vỏ.|Phi tỏi vàng làm tỏi phi.|Trụng hủ tiếu và giá, cho vào bát.|Xếp thịt, tôm, chan nước dùng, rắc tỏi phi, hành.',
+  'Ninh xương lợn 1,5 tiếng, nêm nước mắm, đường (có thể thêm củ cải).|Luộc thịt nạc, thái mỏng; luộc tôm, bóc vỏ.|Phi tỏi vàng làm tỏi phi.|Trụng hủ tiếu và giá, cho vào bát.|Xếp thịt, tôm, chan nước dùng, rắc tỏi phi, hành.',
   '');
 D('mien-ga', 'Miến gà', 'mot', 'v', 'ga', 'bld', 50,
   'mien 60, ga 90, nam 10, hanhla 5, rauthom 5, hanhkho 3, nuocmam 6',
@@ -694,6 +694,28 @@ D('ngo-trung-luoc', 'Ngô luộc và trứng luộc', 'mot', 'v', 'trung', 'b', 
   'ngo 150, trung 1',
   'Ngô bóc bớt lớp vỏ ngoài, giữ lại vài lớp lá non.|Luộc ngô trong nước sôi 15–20 phút.|Luộc trứng 8 phút, ngâm nước lạnh, bóc vỏ.|Vớt ngô ra.|Ăn nóng.', '');
 
+
+/* ================= CANH KHÔNG THỊT ================= */
+D('canh-mong-toi-muop', 'Canh mồng tơi nấu mướp', 'canh', 'v', 'chay', 'ld', 15,
+  'mongtoi 80, muop 80, hanhkho 3, nuocmam 5',
+  'Mồng tơi nhặt lá, rửa sạch; mướp gọt vỏ, cắt miếng.|Phi thơm hành khô với chút dầu.|Đổ nước, đun sôi.|Cho mướp vào trước 2 phút, rồi thả mồng tơi.|Đun sôi lại, nêm nước mắm là được.',
+  'Canh mát, nấu 15 phút, hợp ăn kèm các món mặn đậm vị.');
+D('canh-cai-gung', 'Canh cải xanh nấu gừng', 'canh', 'v', 'chay', 'ld', 15,
+  'caixanh 120, gung 4, hanhkho 3, nuocmam 5',
+  'Cải xanh rửa sạch, cắt khúc; gừng thái sợi.|Phi hành khô, đổ nước, cho gừng vào đun sôi.|Thả cải vào nấu 3–4 phút.|Nêm nước mắm.|Tắt bếp khi cải vừa chín, còn xanh.', '');
+D('canh-bi-xanh-nam', 'Canh bí xanh nấu nấm', 'canh', 'v', 'chay', 'ld', 20,
+  'bixanh 140, nam 40, hanhla 3, nuocmam 5',
+  'Bí xanh gọt vỏ, thái miếng mỏng; nấm rửa sạch, cắt vừa.|Đun sôi nước, cho nấm vào nấu 3 phút.|Thả bí xanh vào, nấu 5 phút đến khi bí trong.|Nêm nước mắm.|Rắc hành lá.', '');
+D('canh-rau-cu-chay', 'Canh rau củ nấu chay', 'canh', 'v', 'chay', 'ld', 25,
+  'susu 50, carot 40, suhao 50, ngo 20, nam 20, hanhla 3, nuoctuong 6',
+  'Su su, cà rốt, su hào gọt vỏ, cắt khối nhỏ.|Đun sôi nước với ngô và nấm cho ngọt nước.|Cho cà rốt, su hào vào nấu 7 phút, rồi su su thêm 5 phút.|Nêm nước tương, chút muối.|Rắc hành lá.', 'Nước ngọt tự nhiên từ ngô và củ, không cần xương.');
+D('canh-dau-phu-ca-chua', 'Canh đậu phụ cà chua', 'canh', 'v', 'dau', 'ld', 15,
+  'dauphu 80, cachua 70, hanhla 5, nuocmam 4, dau 3',
+  'Đậu phụ cắt khối nhỏ; cà chua cắt múi.|Xào cà chua với chút dầu cho mềm.|Đổ nước, đun sôi, cho đậu vào.|Nấu 3 phút, nêm nước mắm.|Rắc hành lá.', '');
+D('canh-rau-ngot-nam', 'Canh rau ngót nấu nấm', 'canh', 'v', 'chay', 'ld', 15,
+  'raungot 90, nam 40, hanhkho 3, nuocmam 5',
+  'Rau ngót tuốt lá, vò nhẹ, rửa sạch; nấm rửa, cắt nhỏ.|Phi hành khô, cho nấm vào xào sơ.|Đổ nước, đun sôi.|Cho rau ngót vào nấu 3–4 phút.|Nêm nước mắm vừa ăn.', '');
+
 // làm sạch bước giả "—"
 DISHES.forEach(d => { d.steps = d.steps.filter(s => s && s !== '—'); });
 
@@ -705,4 +727,23 @@ DISHES.forEach(d => {
   d.b = /phở/.test(n) ? 'pho' : /bún/.test(n) ? 'bun' : /cháo/.test(n) ? 'chao' : /xôi/.test(n) ? 'xoi' : /cơm/.test(n) ? 'com'
     : /bánh mì|sandwich|burger|bữa sáng/.test(n) ? 'banhmi' : /mì|nui|miến|hủ tiếu/.test(n) ? 'mi' : d.id;
   d.f = d.t === 'mot' ? d.b : d.k;
+});
+
+// loại đạm của món tự tính từ nguyên liệu: món có thịt lợn, gà, bò, cá, hải sản, trứng, đậu phụ
+const PROT_OF = {
+  bachi: 'heo', thitnac: 'heo', thitbam: 'heo', suon: 'heo', xuongheo: 'heo', xucxich: 'heo', jambon: 'heo', bacon: 'heo', pate: 'heo', giolua: 'heo', lapxuong: 'heo',
+  bo: 'bo', bobap: 'bo', bobam: 'bo', xuongbo: 'bo',
+  ga: 'ga', ucga: 'ga', canhga: 'ga',
+  caloc: 'ca', canuc: 'ca', cadieuhong: 'ca', cahoi: 'ca',
+  tom: 'hs', muc: 'hs', ngao: 'hs', cua: 'hs',
+  trung: 'trung', dauphu: 'dau'
+};
+const MEAT = ['heo', 'bo', 'ga', 'ca', 'hs'];
+const EDIBLE = { xuongheo: 0.3, xuongbo: 0.3, ngao: 0.3, trung: 50 }; // xương, vỏ tính ít; trứng đổi quả ra gam
+DISHES.forEach(d => {
+  const w = {};
+  d.ing.forEach(([k, q]) => { const p = PROT_OF[k]; if (p) w[p] = (w[p] || 0) + q * (EDIBLE[k] || 1); });
+  const ps = Object.keys(w).sort((a, b) => w[b] - w[a]);
+  d.p = ps.length ? ps : ['chay'];
+  d.meat = ps.filter(p => MEAT.includes(p));
 });
