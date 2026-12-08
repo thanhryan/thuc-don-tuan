@@ -75,6 +75,7 @@ const INGS = {
   hanhla: ['Hành lá', 'rau', 32, 1.8, 7, 0.2, 'g'],
   chuoi: ['Chuối', 'rau', 89, 1.1, 22.8, 0.3, 'g'],
   traicay: ['Trái cây theo mùa', 'rau', 50, 0.7, 12, 0.2, 'g'],
+  khoailang: ['Khoai lang', 'rau', 119, 0.8, 28.5, 0.2, 'g'],
   nuocdua: ['Nước dừa tươi', 'rau', 19, 0.7, 3.7, 0.2, 'ml'],
   chanh: ['Chanh', 'rau', 30, 0.7, 9, 0.2, 'quả', 50, 'quả'],
   // Gạo, bún, mì, đồ khô
@@ -629,5 +630,79 @@ D('sua-tuoi', 'Sữa tươi', 'trang', 't', 'chay', 'b', 1,
   'sua 200',
   'Rót một cốc sữa tươi.|Trẻ em có thể hâm ấm.|—|—|—', '');
 
+
+/* ================= MÓN LUỘC / HẤP ================= */
+D('bo-luoc', 'Bắp bò luộc chấm mắm gừng', 'man', 'v', 'bo', 'ld', 60,
+  'bobap 130, gung 8, sa 5, nuocmam 10, duong 4, chanh 0.1, ot 1',
+  'Bắp bò rửa sạch, chần sôi 3 phút, rửa lại cho hết bọt.|Cho bắp bò vào nồi nước ngập cùng gừng đập dập, sả và chút muối.|Đun sôi rồi hạ lửa nhỏ luộc 40–45 phút; xiên đũa thấy không còn nước đỏ là chín.|Vớt ra ngâm nước đá 5 phút cho thịt giòn, để nguội rồi thái mỏng ngang thớ.|Giã gừng ớt với đường, thêm nước mắm và chanh làm nước chấm.',
+  'Luộc cả khối, để nguội mới thái thì miếng bò không bị vụn.', 'cay');
+D('tom-hap-nuoc-dua', 'Tôm hấp nước dừa', 'man', 'v', 'hs', 'ld', 20,
+  'tom 150, nuocdua 80, sa 10, gung 3, chanh 0.25, tieu 0.5',
+  'Tôm cắt râu, bỏ chỉ lưng, rửa sạch.|Sả đập dập cắt khúc, gừng thái lát, lót dưới nồi.|Xếp tôm lên trên, đổ nước dừa vào.|Đậy nắp, hấp lửa lớn 5–6 phút đến khi tôm đỏ đều.|Chấm muối tiêu chanh.',
+  'Không hấp quá lâu để thịt tôm không bị khô.');
+D('muc-hap-gung', 'Mực hấp gừng hành', 'man', 'v', 'hs', 'ld', 20,
+  'muc 150, gung 10, hanhla 10, sa 5, nuocmam 8, duong 3, chanh 0.1, ot 1',
+  'Mực làm sạch, bỏ túi mực, rửa với nước gừng để khử tanh.|Khứa nhẹ thân mực, nhét gừng thái sợi và sả vào trong.|Hấp cách thủy 7–8 phút đến khi mực vừa chín.|Rải hành lá cắt khúc lên, hấp thêm 1 phút.|Cắt khoanh, chấm nước mắm gừng chanh ớt.',
+  'Mực hấp vừa chín thì mềm ngọt; để lâu sẽ dai.', 'cay');
+D('ca-hap-xi-dau', 'Cá hấp xì dầu', 'man', 'v', 'ca', 'ld', 30,
+  'cadieuhong 200, gung 10, hanhla 10, nam 20, nuoctuong 12, duong 2, dau 5',
+  'Cá làm sạch, khứa 3 đường mỗi bên, xát muối và gừng, rửa lại.|Đặt cá lên đĩa, rải gừng thái sợi và nấm lên trên.|Hấp cách thủy 12–15 phút (cá khoảng 600 g).|Trộn nước tương với đường và 2 thìa nước, rưới lên cá.|Phi nóng dầu, rưới lên hành lá thái sợi đặt trên mình cá.',
+  'Món ít dầu mỡ, hợp người già và trẻ nhỏ.');
+D('trung-luoc-dam-mam', 'Trứng luộc dầm nước mắm', 'man', 'v', 'trung', 'ld', 15,
+  'trung 2, nuocmam 8, toi 2, ot 1, chanh 0.1',
+  'Cho trứng vào nồi nước lạnh, đun sôi rồi luộc thêm 8–9 phút.|Ngâm trứng vào nước lạnh, bóc vỏ.|Pha nước mắm với tỏi ớt băm, vắt chút chanh.|Dầm trứng vào bát nước mắm.|Ăn kèm rau muống luộc là đúng kiểu bữa cơm miền Bắc.',
+  '');
+D('ga-xe-phay', 'Gà luộc xé phay', 'man', 'v', 'ga', 'ld', 40,
+  'ucga 130, hanhtay 40, rauthom 10, chanh 0.25, nuocmam 8, duong 4, tieu 0.5, ot 1',
+  'Luộc ức gà (hoặc đùi gà) với gừng và chút muối 15–20 phút đến khi chín.|Để nguội, xé gà thành sợi.|Hành tây thái mỏng, ngâm nước đá cho bớt hăng; rau răm nhặt lá.|Trộn gà với hành tây, rau răm, nước mắm, đường, chanh, tiêu.|Để 10 phút cho ngấm rồi ăn.',
+  'Ít dầu mỡ, nhiều đạm; hợp bữa tối nhẹ.', 'cay');
+D('dau-phu-hap', 'Đậu phụ hấp nấm hành', 'man', 'v', 'dau chay', 'ld', 20,
+  'dauphu 200, nam 40, hanhla 8, nuoctuong 10, dau 4',
+  'Đậu phụ cắt miếng dày, xếp ra đĩa sâu lòng.|Nấm thái nhỏ, rải lên mặt đậu.|Hấp cách thủy 10 phút.|Rưới nước tương lên.|Phi hành lá với chút dầu, rưới lên trên.',
+  'Món chay nhẹ, gần như không dầu mỡ.');
+D('rau-muong-luoc', 'Rau muống luộc', 'rau', 'v', 'chay', 'ld', 10,
+  'raumuong 220, chanh 0.1, nuocmam 5, toi 2, ot 1',
+  'Rau muống nhặt, rửa sạch.|Đun sôi nhiều nước với chút muối.|Cho rau vào luộc 2–3 phút đến khi xanh và vừa chín.|Vớt rau ra; giữ nước luộc, vắt chanh (hoặc dầm sấu) làm canh.|Chấm nước mắm tỏi ớt hoặc trứng dầm nước mắm.',
+  'Nước luộc rau vắt chanh là bát canh giải nhiệt có sẵn.');
+D('cai-ngot-luoc', 'Cải ngọt luộc chấm mắm gừng', 'rau', 'v', 'chay', 'ld', 10,
+  'caixanh 220, nuocmam 5, gung 2',
+  'Cải nhặt bỏ lá úa, rửa sạch, cắt khúc.|Đun sôi nước có chút muối.|Luộc cải 3 phút.|Vớt ra để ráo.|Chấm nước mắm gừng.', '');
+D('su-su-luoc', 'Su su luộc chấm muối lạc', 'rau', 'v', 'chay', 'ld', 15,
+  'susu 200, lac 8',
+  'Su su gọt vỏ, bổ múi cau.|Luộc trong nước sôi có muối 5–6 phút.|Giã lạc rang với chút muối và đường.|Vớt su su ra đĩa.|Chấm muối lạc.', '');
+D('bap-cai-luoc', 'Bắp cải luộc chấm trứng dầm', 'rau', 'v', 'trung', 'ld', 15,
+  'bapcai 200, trung 0.3, nuocmam 6',
+  'Bắp cải tách lá, rửa sạch, cắt miếng to.|Luộc trong nước sôi 4–5 phút.|Luộc trứng chín, dầm vào nước mắm.|Vớt cải ra đĩa.|Chấm nước mắm trứng; nước luộc nêm chút muối làm canh.', '');
+D('dau-bap-luoc', 'Đậu bắp luộc', 'rau', 'v', 'chay', 'ld', 10,
+  'daubap 160, nuoctuong 8, gung 2, ot 1',
+  'Đậu bắp rửa sạch, cắt bỏ phần cuống.|Luộc nguyên quả trong nước sôi có muối 3–4 phút.|Vớt ra ngâm nước lạnh cho giữ màu xanh.|Pha nước tương với gừng ớt.|Chấm ăn.', '');
+D('sup-lo-luoc', 'Súp lơ cà rốt luộc', 'rau', 'v', 'chay', 'ld', 15,
+  'suplo 150, carot 50, nuocmam 5',
+  'Súp lơ cắt bông nhỏ, ngâm nước muối 10 phút; cà rốt thái lát.|Luộc cà rốt trước 2 phút.|Cho súp lơ vào luộc thêm 2–3 phút.|Vớt ra để ráo.|Chấm nước mắm hoặc xì dầu.', '');
+D('rau-lang-luoc', 'Rau lang luộc chấm kho quẹt', 'rau', 'v', 'chay', 'ld', 15,
+  'raulang 200, nuocmam 8, duong 4, toi 2, ot 1',
+  'Rau lang nhặt ngọn non, rửa sạch.|Luộc 2 phút trong nước sôi có muối.|Đun nước mắm với đường, tỏi, ớt đến khi sánh làm kho quẹt.|Vớt rau ra đĩa.|Chấm kho quẹt.', '', 'cay');
+D('banh-trang-cuon-thit', 'Bánh tráng cuốn thịt luộc', 'mot', 'v', 'heo', 'ld', 40,
+  'bachi 100, banhtrang 30, bun 60, xalach 40, duachuot 40, rauthom 15, nuocmam 15, duong 8, toi 3, ot 2, chanh 0.1',
+  'Luộc thịt ba chỉ với gừng 25 phút, ngâm nước lạnh rồi thái mỏng.|Rau sống, dưa chuột rửa sạch, cắt thanh.|Pha nước mắm chua ngọt với tỏi ớt.|Nhúng nhanh bánh tráng qua nước, đặt rau, bún, thịt lên, cuốn chặt.|Chấm nước mắm (hoặc mắm nêm).',
+  'Mỗi người tự cuốn tại bàn cho vui.', 'cay');
+D('khoai-lang-luoc', 'Khoai lang luộc và sữa tươi', 'mot', 'v', 'chay', 'b', 30,
+  'khoailang 200, sua 200',
+  'Khoai lang rửa sạch đất.|Cho vào nồi nước ngập, đun sôi rồi luộc lửa vừa 20–25 phút.|Xiên đũa thấy mềm là chín, vớt ra.|Rót sữa tươi ra cốc.|Ăn khoai nóng cùng sữa.',
+  'Khoai lang nhiều chất xơ, no lâu.');
+D('ngo-trung-luoc', 'Ngô luộc và trứng luộc', 'mot', 'v', 'trung', 'b', 25,
+  'ngo 150, trung 1',
+  'Ngô bóc bớt lớp vỏ ngoài, giữ lại vài lớp lá non.|Luộc ngô trong nước sôi 15–20 phút.|Luộc trứng 8 phút, ngâm nước lạnh, bóc vỏ.|Vớt ngô ra.|Ăn nóng.', '');
+
 // làm sạch bước giả "—"
 DISHES.forEach(d => { d.steps = d.steps.filter(s => s && s !== '—'); });
+
+// kiểu nấu (k), món nền cho món một (b), họ món để tránh lặp (f)
+DISHES.forEach(d => {
+  const n = d.n.toLowerCase();
+  d.k = /luộc|hấp/.test(n) ? 'luoc' : /chiên|rán|xù/.test(n) ? 'chien' : /(^|\s)kho(\s|$)/.test(n) ? 'kho'
+    : /xào|lúc lắc/.test(n) ? 'xao' : /nướng|áp chảo|bít tết|bbq/.test(n) ? 'nuong' : /sốt/.test(n) ? 'sot' : /rim|rang/.test(n) ? 'rim' : d.t;
+  d.b = /phở/.test(n) ? 'pho' : /bún/.test(n) ? 'bun' : /cháo/.test(n) ? 'chao' : /xôi/.test(n) ? 'xoi' : /cơm/.test(n) ? 'com'
+    : /bánh mì|sandwich|burger|bữa sáng/.test(n) ? 'banhmi' : /mì|nui|miến|hủ tiếu/.test(n) ? 'mi' : d.id;
+  d.f = d.t === 'mot' ? d.b : d.k;
+});
