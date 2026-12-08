@@ -7,6 +7,7 @@ App lập thực đơn dinh dưỡng cả tuần cho gia đình Việt: chọn s
 - Đánh dấu món yêu thích trong mục Món ăn; món yêu thích xuất hiện nhiều hơn.
 - Lưu thực đơn từng tuần; tuần sau tự tránh trùng món với tuần đã lưu gần nhất.
 - Bữa đã có 2 món thịt, cá thì canh và rau sẽ là món thuần rau.
+- Luôn áp dụng: bữa trưa, tối có món thịt hoặc cá, ngày nào cũng có thịt lợn, gà hoặc bò; không lặp ở 2 bữa liền nhau; mỗi bữa tối đa 1 món nhiều dầu mỡ.
 
 Mở `index.html` trong trình duyệt là dùng được, không cần cài đặt.
 

@@ -10,7 +10,7 @@ const MEAL_NAME = { sang: 'bữa sáng', trua: 'bữa trưa', toi: 'bữa tối'
 const PSHORT = { heo: 'Lợn', bo: 'Bò', ga: 'Gà', ca: 'Cá', hs: 'Hải sản', trung: 'Trứng', dau: 'Đậu phụ', chay: 'Không thịt' };
 const THEMES = {
   'can-bang': ['Cân bằng, đủ loại', 'Xen kẽ đều lợn, gà, bò, cá, hải sản, trứng, đậu phụ.'],
-  'theo-ngay': ['Mỗi ngày một loại thịt', 'Mỗi ngày có một loại thịt chủ đạo (ngày gà, ngày cá…), món mặn chính của mỗi bữa dùng loại đó.'],
+  'theo-ngay': ['Mỗi ngày một loại thịt', 'Mỗi ngày có một loại thịt, cá chủ đạo (ngày gà, ngày cá…), mỗi bữa có một món mặn dùng loại đó.'],
   'ca-hs': ['Nhiều cá, hải sản', 'Ưu tiên cá, tôm, mực, ngao cho món mặn.'],
   'ga': ['Ưu tiên thịt gà', 'Món gà xuất hiện nhiều hơn.'],
   'it-do': ['Ít thịt đỏ', 'Hạn chế thịt lợn, bò; thay bằng gà, cá, trứng, đậu phụ.'],
@@ -26,7 +26,7 @@ const DEF = {
   adults: 2, kids: 2, portion: 1, plates: 0,
   meals: { sang: true, trua: true, toi: true }, sang: 1, cfg: { trua: cfg0(), toi: cfg0() },
   gop: false, dessert: true, tay: 20, ex: { bo: false, heo: false, hs: false, ca: false, cay: false }, kcal: 2200,
-  noRepeat: true, balanceFat: true, luoc: false, vegSide: true, avoidPrev: true,
+  luoc: false,
   theme: 'can-bang', prefP: [], target: 'this'
 };
 const OLDMAP = { 1: [1, 0, 0, 0], 2: [0, 1, 1, 0], 3: [0, 1, 1, 1], 4: [0, 2, 1, 1], 5: [0, 2, 1, 2], 6: [0, 3, 1, 2] };
@@ -49,6 +49,7 @@ try {
     const o = raw.S || {};
     S = Object.assign(S, o);
     S.meals = Object.assign({}, DEF.meals, o.meals); S.ex = Object.assign({}, DEF.ex, o.ex);
+    ['noRepeat', 'balanceFat', 'vegSide', 'avoidPrev'].forEach(k => delete S[k]); // nay luôn áp dụng
     if (!o.cfg && o.count) { // chuyển cài đặt cũ (tổng số món) sang mặn/canh/rau
       ['trua', 'toi'].forEach(k => { const [m, a, b, c] = OLDMAP[o.count[k]] || OLDMAP[4]; S.cfg[k] = { mot: !!m, man: a, canh: b, rau: c }; });
       S.sang = o.count.sang || 1;
@@ -168,7 +169,7 @@ function prevWeek(target) { // tuần đã lưu gần nhất trước tuần đa
   return history.filter(h => h.wk < target).sort((a, b) => b.wk.localeCompare(a.wk))[0] || null;
 }
 function avoidMap(target) {
-  const h = S.avoidPrev ? prevWeek(target) : null, m = {};
+  const h = prevWeek(target), m = {};
   if (h) h.plan.forEach(day => MEALS.forEach(([k]) => day[k].forEach(id => { if (BY[id].t !== 'trang') m[id] = (m[id] || 0) + 1; })));
   return m;
 }
@@ -222,16 +223,21 @@ function pick(t, k, ctx) {
       if (mealProts.includes(main)) s += t === 'man' ? 25 : 8;
       if (ctx.day.includes(main)) s += 3;
     }
+    if (k !== 'sang' && isMain(d)) { // bữa trưa, tối luôn có món thịt hoặc cá; mỗi ngày có ít nhất 1 món thịt
+      const mains = M.filter(isMain);
+      if (!d.meat.length && !mains.some(x => x.meat.length)) s += 60;
+      if (ctx.needThit && !isThit(d) && !mains.some(isThit)) s += 50;
+    }
     if (t === 'man' && mealFams.includes(d.k)) s += 8; // không 2 món kho / 2 món chiên trong một bữa
-    if (S.noRepeat) {
+    {
       if (ctx.near.includes(d.id)) s += 40;
       if (t === 'man' || t === 'mot') {
         if (d.p.some(p => p !== 'chay' && nearProts.includes(p))) s += 30;
         if (nearFams.includes(d.f)) s += 10;
       }
     }
-    if (S.vegSide && (t === 'canh' || t === 'rau') && hasMeat(d)) s += meatCount >= 2 ? 40 : meatCount >= 1 ? 8 : 0; // đủ món thịt rồi thì canh, rau thuần rau
-    if (S.balanceFat && t !== 'trang') {
+    if ((t === 'canh' || t === 'rau') && hasMeat(d)) s += meatCount >= 2 ? 90 : meatCount >= 1 ? 8 : 0; // đủ món thịt rồi thì canh, rau thuần rau
+    if (t !== 'trang') {
       if (oily(d)) { s += 2; if (mealOily) s += 30; }
       else if (mealOily && light(d)) s -= 3;
     }
@@ -242,6 +248,16 @@ function pick(t, k, ctx) {
   return scored[0][1];
 }
 let AVOID = {};
+const THIT = ['heo', 'ga', 'bo'];
+const isMain = d => d.t === 'man' || d.t === 'mot';
+const isThit = d => d.meat.some(p => THIT.includes(p));
+// bữa trưa/tối này có phải "cơ hội cuối" để ngày có món thịt (lợn, gà, bò) không
+function needThit(i, k) {
+  if (k === 'sang') return false;
+  const others = ['trua', 'toi'].filter(m => m !== k && S.meals[m]);
+  if (others.some(m => (plan[i][m] || []).some(id => isMain(BY[id]) && isThit(BY[id])))) return false;
+  return others.every(m => (plan[i][m] || []).length);
+}
 function fillMeal(i, k, used) {
   const ids = [];
   plan[i][k] = ids;
@@ -249,12 +265,12 @@ function fillMeal(i, k, used) {
   const day = MEALS.filter(([m]) => m !== k).flatMap(([m]) => (plan[i][m] || []).map(id => BY[id].p[0]));
   const near = neighbors(i, k);
   for (const t of slotsFor(k)) {
-    const d = pick(t, k, { used, meal: ids, day, near, avoid: AVOID, dayTheme: plan[i].theme });
+    const d = pick(t, k, { used, meal: ids, day, near, avoid: AVOID, dayTheme: plan[i].theme, needThit: needThit(i, k) });
     if (d) { ids.push(d.id); used[d.id] = (used[d.id] || 0) + 1; }
   }
 }
 function dayThemes() {
-  const base = ['ga', 'ca', 'heo', 'hs', 'bo', 'dau', 'trung'].filter(p => !S.ex[p]);
+  const base = ['ga', 'ca', 'heo', 'hs', 'bo'].filter(p => !S.ex[p]);
   const off = Math.floor(Math.random() * base.length);
   return DAYS.map((_, i) => base[(i + off) % base.length]);
 }
@@ -291,7 +307,7 @@ function swap(i, k, j, toId) {
   if (!next) {
     const others = ids.filter((_, x) => x !== j);
     const day = MEALS.filter(([m]) => m !== k).flatMap(([m]) => (plan[i][m] || []).map(id => BY[id].p[0]));
-    next = pick(BY[cur].t, k, { used: usage(), meal: others, day, near: neighbors(i, k), not: cur, avoid: avoidMap(planWeek), dayTheme: plan[i].theme });
+    next = pick(BY[cur].t, k, { used: usage(), meal: others, day, near: neighbors(i, k), not: cur, avoid: avoidMap(planWeek), dayTheme: plan[i].theme, needThit: needThit(i, k) });
   }
   if (next) { ids[j] = next.id; flashKey = `${i}|${k}|${j}`; save(); render(); toast(`Đã đổi sang: ${next.n}`); }
 }
@@ -355,7 +371,7 @@ function syncSettings() {
   $$('#weekSel button').forEach(b => b.setAttribute('aria-pressed', b.dataset.week === S.target));
   $('#wk-this').textContent = dm(parseKey(THIS)); $('#wk-next').textContent = dm(parseKey(NEXT));
   $('#plates').value = S.plates; $('#tay').value = S.tay; $('#tay-v').textContent = S.tay + '%';
-  ['dessert', 'gop', 'noRepeat', 'balanceFat', 'luoc', 'vegSide', 'avoidPrev'].forEach(k => $('#' + k).checked = S[k]);
+  ['dessert', 'gop', 'luoc'].forEach(k => $('#' + k).checked = S[k]);
   $('#theme').value = S.theme; $('#themeNote').textContent = THEMES[S.theme][1];
   $('#prefbox').hidden = S.theme !== 'tu-chon';
   $$('#prefbox input').forEach(i => i.checked = S.prefP.includes(i.value));
@@ -448,7 +464,7 @@ document.addEventListener('change', e => {
     regenMeal('trua'); regenMeal('toi');
     toast(t.id === 'gop' ? (t.checked ? 'Đã gộp canh và rau thành món canh rau' : 'Đã tách canh và rau') : (t.checked ? 'Đã thêm tráng miệng' : 'Đã bỏ tráng miệng'));
   }
-  if (['noRepeat', 'balanceFat', 'luoc', 'vegSide', 'avoidPrev'].includes(t.id)) { S[t.id] = t.checked; generate(); toast('Đã tạo lại thực đơn theo tùy chọn mới'); }
+  if (t.id === 'luoc') { S[t.id] = t.checked; generate(); toast('Đã tạo lại thực đơn theo tùy chọn mới'); }
   if (t.id === 'theme') { S.theme = t.value; generate(); toast(`Đã tạo lại theo chủ đề: ${THEMES[S.theme][0]}`); }
   if (t.closest && t.closest('#prefbox')) { S.prefP = $$('#prefbox input').filter(i => i.checked).map(i => i.value); generate(); toast('Đã tạo lại theo loại thịt bạn chọn'); }
   if (t.id === 'kcal') { S.kcal = +t.value; save(); render(); }
@@ -470,7 +486,7 @@ function renderMenu() {
   const avg = plan.reduce((s, _, i) => s + dayN(i)[0], 0) / 7;
   const total = plan.reduce((s, d) => s + MEALS.reduce((a, [k]) => a + (d[k] || []).length, 0), 0);
   const saved = history.some(h => h.wk === planWeek);
-  const pw = S.avoidPrev ? prevWeek(planWeek) : null;
+  const pw = prevWeek(planWeek);
   const am = pw ? avoidMap(planWeek) : {}, avoidN = Object.keys(am).length;
   const dup = new Set(plan.flatMap(d => MEALS.flatMap(([k]) => d[k])).filter(id => am[id])).size;
   const rel = planWeek === THIS ? 'tuần này' : planWeek === NEXT ? 'tuần sau' : planWeek < THIS ? 'tuần đã qua' : 'tuần khác';
@@ -503,7 +519,7 @@ function renderMenu() {
   renderSaved();
 }
 function renderSaved() {
-  const pw = S.avoidPrev ? prevWeek(planWeek) : null;
+  const pw = prevWeek(planWeek);
   $('#savedList').innerHTML = history.length ? history.map(h => {
     const n = h.plan.reduce((s, d) => s + MEALS.reduce((a, [k]) => a + d[k].length, 0), 0);
     const at = new Date(h.at);

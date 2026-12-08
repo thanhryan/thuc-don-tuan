@@ -234,6 +234,7 @@ dialog::backdrop{background:#0b140f99}
 #toast.act{pointer-events:auto;display:flex;align-items:center;gap:12px}
 #tact{border:0;background:none;color:var(--turm);font-weight:800;cursor:pointer;min-height:36px;padding:0 4px;font-size:15px}
 .actbar{display:none}
+.rules{margin:4px 0 10px;padding-left:20px;font-size:14px;color:var(--mut);display:grid;gap:4px}
 @media(min-width:900px){.panel summary{pointer-events:none;padding-bottom:8px}.panel summary .ss,.panel summary::after{display:none}}
 @media(max-width:899px){
 .main{grid-template-columns:minmax(0,1fr);gap:14px;padding-top:14px;padding-bottom:110px}
@@ -345,15 +346,19 @@ table{font-size:13px}th,td{padding:6px 4px}.barc{display:none}
           <b>Canh, rau và tráng miệng</b>
           <label class="swl"><input type="checkbox" role="switch" id="gop"><span><b>Gộp canh và rau thành 1 món</b><small>Chỉ nấu canh rau (rau ngót, bí, cải…), không cần thêm đĩa rau riêng</small></span></label>
           <label class="swl"><input type="checkbox" role="switch" id="dessert"><span><b>Tráng miệng bữa trưa, tối</b><small>Ưu tiên trái cây, sữa chua</small></span></label>
-          <label class="swl"><input type="checkbox" role="switch" id="vegSide"><span><b>Canh, rau không thịt khi đã đủ món thịt</b><small>Bữa đã có 2 món thịt, cá thì canh và rau là rau luộc, canh rau thuần</small></span></label>
         </div>
 
         <div class="fld">
           <b>Cân đối thực đơn</b>
-          <label class="swl"><input type="checkbox" role="switch" id="noRepeat"><span><b>Không lặp ở 2 bữa liền nhau</b><small>Không ăn cùng loại thịt, cùng kiểu món (kho, chiên, phở…) ở bữa ngay trước hoặc sau</small></span></label>
-          <label class="swl"><input type="checkbox" role="switch" id="balanceFat"><span><b>Cân đối dầu mỡ mỗi bữa</b><small>Tối đa 1 món chiên hoặc nhiều mỡ, ghép với món luộc, hấp</small></span></label>
+          <p class="note">Luôn áp dụng:</p>
+          <ul class="rules">
+            <li>Bữa trưa, tối luôn có món thịt hoặc cá; ngày nào cũng có thịt lợn, gà hoặc bò</li>
+            <li>Không lặp loại thịt, kiểu món ở 2 bữa liền nhau</li>
+            <li>Mỗi bữa tối đa 1 món chiên, nhiều mỡ</li>
+            <li>Bữa đã có 2 món thịt, cá thì canh, rau nấu thuần rau</li>
+            <li>Tránh trùng món với tuần đã lưu gần nhất</li>
+          </ul>
           <label class="swl"><input type="checkbox" role="switch" id="luoc"><span><b>Ưu tiên món luộc, hấp</b><small>Nhiều thịt luộc, cá hấp, rau luộc hơn</small></span></label>
-          <label class="swl"><input type="checkbox" role="switch" id="avoidPrev"><span><b>Tránh trùng với tuần đã lưu</b><small>Món của tuần đã lưu gần nhất sẽ ít xuất hiện lại</small></span></label>
         </div>
 
         <div class="fld">
